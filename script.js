@@ -1,9 +1,11 @@
 // One small animation per project. Each factory returns draw(ctx, w, h, t, dt).
 // Static frames are drawn instead when the visitor prefers reduced motion.
 (() => {
-  const css = getComputedStyle(document.documentElement);
-  const v = n => css.getPropertyValue(n).trim();
-  const C = { ink: v('--ink'), signal: v('--signal'), drop: v('--drop'), ok: v('--ok'), line: v('--line'), muted: v('--muted'), paper: v('--paper') };
+    const C = {};
+  const readColors = () => { const cs = getComputedStyle(document.documentElement); const g = n => cs.getPropertyValue(n).trim();
+    Object.assign(C, { ink: g('--ink'), signal: g('--signal'), drop: g('--drop'), ok: g('--ok'), line: g('--line'), muted: g('--muted'), paper: g('--paper'), card: g('--card') }); };
+  readColors();
+  addEventListener('themechange', readColors);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const prog = (t, a, d) => clamp((t - a) / d);
@@ -37,7 +39,7 @@
           ctx.strokeStyle = C.line; ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(cx, py); ctx.lineTo(cx, y + rh / 2); ctx.lineTo(x0 + r.indent, y + rh / 2); ctx.stroke();
         }
-        ctx.fillStyle = r.root ? C.ink : '#fff';
+        ctx.fillStyle = r.root ? C.ink : C.card;
         ctx.strokeStyle = r.root ? C.ink : C.line; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.roundRect(x0 + r.indent, y, bw, rh, 6); ctx.fill(); ctx.stroke();
         ctx.fillStyle = r.root ? C.paper : C.line;
@@ -115,7 +117,7 @@
         // video
         if (vidX + 28 < w) {
           ctx.fillStyle = p >= 1 ? C.ok : C.line; ctx.beginPath(); ctx.roundRect(vidX, y, 30, 20, 3); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(vidX + 12, y + 5); ctx.lineTo(vidX + 12, y + 15); ctx.lineTo(vidX + 20, y + 10); ctx.fill();
+          ctx.fillStyle = C.paper; ctx.beginPath(); ctx.moveTo(vidX + 12, y + 5); ctx.lineTo(vidX + 12, y + 15); ctx.lineTo(vidX + 20, y + 10); ctx.fill();
         }
       }
       ctx.globalAlpha = 1;
@@ -228,11 +230,37 @@
     };
     resize();
     addEventListener('resize', resize);
+    addEventListener('themechange', () => { if (reduce) render(0); });
     if (reduce) return;
     // Only animate while on screen.
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
       else if (!e.isIntersecting) running = false;
     }).observe(canvas);
+  });
+})();
+
+// Theme toggle, active section in the nav, copy email.
+(() => {
+  const root = document.documentElement, btn = document.getElementById('theme');
+  const label = () => { btn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); };
+  label();
+  btn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+    label(); dispatchEvent(new Event('themechange'));
+  });
+
+  const links = [...document.querySelectorAll('.top nav a')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) links.forEach(a => { if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const t = document.querySelector(a.hash); if (t) io.observe(t); });
+
+  const copy = document.getElementById('copy'), note = document.getElementById('copied');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('dsgunal007@gmail.com'); note.textContent = 'Copied'; }
+    catch { note.textContent = 'Copy failed. Select the address above instead.'; }
+    setTimeout(() => { note.textContent = ''; }, 2500);
   });
 })();
