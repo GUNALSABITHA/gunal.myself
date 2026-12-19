@@ -308,11 +308,7 @@
     if (atEnd) i = secs.length - 1;
     const next = i < secs.length - 1 ? tops[i + 1] : doc.scrollHeight;
     const frac = atEnd || i === secs.length - 1 ? 0 : Math.min(1, Math.max(0, (probe - tops[i]) / Math.max(1, next - tops[i])));
-    // Continuous position: the list glides so the current line stays in the middle slot.
-    railEl.style.setProperty('--p', (i + frac).toFixed(3));
     railLinks.forEach((a, k) => {
-      const near = Math.abs(k - (i + frac));
-      a.parentElement.style.opacity = Math.max(0.25, 1 - near * 0.35).toFixed(2);
       if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
     topLinks.forEach(a => { if (a.hash === '#' + ids[i]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
