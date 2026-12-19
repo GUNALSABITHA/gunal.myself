@@ -129,11 +129,11 @@ section[id] { scroll-margin-top: 4rem; }
 .plain li { padding: .45rem 0; border-top: 1px solid var(--line); }
 
 /* Contact */
-.big { font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.4; max-width: 34rem; }
+.big { font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.4; max-width: 34rem;  text-wrap: balance; }
 .mail {
   font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
-  font-size: clamp(1.6rem, 6.5vw, 4rem); letter-spacing: -0.03em;
-  color: var(--signal); text-underline-offset: 8px; text-decoration-thickness: 3px; word-break: break-word;
+  font-size: min(3.5rem, calc((100vw - 2.5rem) / 12.5)); letter-spacing: -0.03em;
+  color: var(--signal); text-underline-offset: 8px; text-decoration-thickness: 3px; white-space: nowrap;
 }
 .mail:hover { color: var(--ink); }
 .links { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; padding: 0; margin: 2rem 0 0; }
