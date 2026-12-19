@@ -61,7 +61,7 @@ a { color: inherit; }
 /* Hero */
 .status { display: inline-flex; align-items: center; gap: .6rem; font-weight: 500; margin-bottom: 1.5rem; padding: .3rem .9rem; border: 1.5px solid var(--line); border-radius: 99px; background: var(--card); }
 .dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--ok); }
-.copied { color: var(--ok); font-weight: 500; margin-left: .75rem; }
+.copied { color: var(--ok); font-weight: 500; }
 .hero { padding-top: clamp(2rem, 7vw, 5rem); }
 .hero h1 {
   font-weight: 800;
@@ -130,17 +130,10 @@ section[id] { scroll-margin-top: 4rem; }
 .plain li { padding: .45rem 0; border-top: 1px solid var(--line); }
 
 /* Contact */
-.big { font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.4; max-width: 34rem;  text-wrap: balance; }
-.mail {
-  font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
-  font-size: min(3.5rem, calc((100vw - 2.5rem) / 12.5)); letter-spacing: -0.03em;
-  color: var(--signal); text-underline-offset: 8px; text-decoration-thickness: 3px; white-space: nowrap;
-}
-.mail:hover { color: var(--ink); }
-.links { list-style: none; display: flex; gap: 1.5rem; flex-wrap: wrap; padding: 0; margin: 2rem 0 0; }
-.links a { font-weight: 500; text-underline-offset: 4px; }
+.big { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; letter-spacing: -0.02em; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.15; max-width: 30rem; margin-bottom: 2rem; }
+.btn.small { padding: .35rem .9rem; font-size: .9rem; border-width: 1.5px; }
 
-.foot { padding-block: 5rem 2.5rem; color: var(--muted); font-size: .9rem; }
+.foot { padding-block: 3rem 2rem; color: var(--muted); font-size: .9rem; }
 .foot p { margin: 0; }
 
 /* Console rail: every section stays listed; the current one becomes print("...") */
@@ -186,3 +179,73 @@ section[id] { scroll-margin-top: 4rem; }
   .hero-photo { margin: 0; }
   .hero h1 { font-size: clamp(3rem, 8.5vw, 6.75rem); }
 }
+
+/* Contact cards: four in a row, each one is a single tap target */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 36rem) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 70rem) { .cards { grid-template-columns: repeat(4, 1fr); } }
+.card { position: relative; display: flex; flex-direction: column; gap: .5rem; padding: 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 6px; min-width: 0; transition: border-color .2s; }
+.card:hover, .card:focus-within { border-color: var(--signal); }
+.card .k { color: var(--muted); font-size: .9rem; }
+.card .v { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; text-decoration: none; overflow-wrap: anywhere; }
+.card .v[href^="mailto"] { white-space: nowrap; }
+.card .v::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
+.card .row { display: flex; align-items: center; gap: .75rem; position: relative; z-index: 1; margin-top: auto; padding-top: .25rem; }
+
+/* Work activity heatmap under the Qik role */
+.activity { margin: 1.25rem 0 0; max-width: 46rem; }
+.activity img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; border: 1px solid var(--line); }
+.activity figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; }
+
+/* Qik card: own design */
+.qcard { margin-bottom: 2.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.qc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.5rem; padding: 1.5rem 2rem; background: color-mix(in srgb, var(--signal) 7%, var(--card)); border-bottom: 1px solid var(--line); }
+.qc-head h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.qc-sub { margin: .2rem 0 0; color: var(--muted); font-size: .95rem; }
+.qc-span { margin: 0; padding: .45rem .85rem; border-radius: 999px; font: 500 .85rem/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--signal); background: color-mix(in srgb, var(--signal) 14%, transparent); }
+.qc-body { padding: 1.75rem 2rem 0; display: grid; gap: 2rem; }
+.qc-role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 1rem; }
+.qc-role-head h4 { position: relative; margin: 0; padding-left: 1.1rem; font-size: 1.2rem; color: var(--ink); }
+.qc-role-head h4::before { content: ""; position: absolute; left: 0; top: .5em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--signal); }
+.qc-role-head p { margin: 0; font: 400 .85rem "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+.qc-note { margin: .4rem 0 0 1.1rem; color: var(--muted); }
+.qc-role .phase-list { margin-left: 1.1rem; }
+.qc-role .phase-list h4 span { padding: .25rem .6rem; border-radius: 999px; font-size: .78rem; color: var(--signal); background: color-mix(in srgb, var(--signal) 12%, transparent); }
+.qc-foot { margin-top: 1.75rem; padding: 1.25rem 2rem 1.75rem; border-top: 1px solid var(--line); }
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.tags li { padding: .35rem .75rem; border-radius: 999px; font: 500 .8rem/1 "IBM Plex Mono", ui-monospace, monospace; color: var(--ink); border: 1px solid var(--line); }
+.qc-foot .activity { max-width: none; }
+@media (max-width: 36rem) { .qc-head, .qc-body, .qc-foot { padding-left: 1.1rem; padding-right: 1.1rem; } }
+.co-link { color: inherit; text-decoration: none; }
+.co-link:hover { color: var(--signal); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Shared card, other sections */
+.paper-list { display: grid; gap: 1.75rem; }
+.two .qcard { margin-bottom: 0; }
+.qc-label { margin: 0; font: 500 .85rem "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+.qc-title { margin: 0 0 .8rem; font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.2; letter-spacing: -0.02em; max-width: 40ch; }
+.qc-degree { margin: 0 0 .25rem; font: 600 1.15rem/1.3 "Bricolage Grotesque", sans-serif; color: var(--ink); }
+.qc-text { margin: 0; color: var(--muted); max-width: 62ch; }
+.qcard .authors { margin: 0 0 1rem; font: 400 .85rem/1.5 "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); max-width: none; }
+.qcard .authors strong { color: var(--ink); font-weight: 700; }
+.qcard .plain { margin: 0; }
+.qc-body:last-child { padding-bottom: 1.75rem; }
+.qc-body + .qc-foot:empty { display: none; }
+.qc-flush { padding-top: 0; padding-bottom: 0; }
+.qcard .skills { margin: 0; border-top: 0; }
+.qcard .skills > div:last-child { border-bottom: 0; }
+.qc-head h3:only-child { font-size: 1.3rem; }
+.qc-body { padding-bottom: 1.75rem; }
+.qc-foot:has(.activity), .qc-foot:has(.tags) { margin-top: 0; }
+
+/* Projects and Contact in the shared card */
+.project.qcard { display: block; padding: 0; border-top: 1px solid var(--line); }
+.project .p-head.qc-head { flex-direction: row; align-items: center; justify-content: space-between; margin: 0; grid-row: auto; }
+.project .qc-body p { grid-column: auto; }
+.project .qc-text { margin-bottom: 1rem; }
+.project .tags { margin: 0; }
+.project .viz { margin: 0; height: 200px; border-block: 0; border-top: 1px solid var(--line); }
+.contact .qc-head .big { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); max-width: none; }
+.contact .qcard .card { background: color-mix(in srgb, var(--signal) 4%, var(--card)); border-radius: 10px; }
+.contact .qcard .card .v::after { border-radius: 10px; }
