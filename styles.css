@@ -168,10 +168,10 @@ section[id] { scroll-margin-top: 4rem; }
   .rail a[aria-current="true"] .code { visibility: visible; animation: type .5s steps(16, end) both; }
   .rail a[aria-current="true"] .n { color: var(--signal); font-weight: 700; }
   .rail a:hover .plain { color: var(--ink); }
-  /* Unopened sections are softly blurred; the open one is sharp and carries an arrow. */
-  .rail .n, .rail .plain { transition: filter .25s, color .25s; }
-  .rail a:not([aria-current="true"]) .n, .rail a:not([aria-current="true"]) .plain { filter: blur(.6px); }
-  .rail a:hover .n, .rail a:hover .plain, .rail a:focus-visible .n, .rail a:focus-visible .plain { filter: none; }
+  /* Unopened sections are faded; the open one is sharp and carries an arrow. */
+  .rail .n, .rail .plain { transition: opacity .25s, color .25s; }
+  .rail a:not([aria-current="true"]) .n, .rail a:not([aria-current="true"]) .plain { opacity: .6; }
+  .rail a:hover .n, .rail a:hover .plain, .rail a:focus-visible .n, .rail a:focus-visible .plain { opacity: 1; }
   .rail a::before { content: ""; grid-area: 1 / 1; width: 0; height: 0; border-left: .5rem solid var(--signal); border-top: .3rem solid transparent; border-bottom: .3rem solid transparent; opacity: 0; }
   .rail a[aria-current="true"]::before { opacity: 1; animation: arrow-in .35s ease-out both; }
   @keyframes arrow-in { from { opacity: 0; transform: translateX(-.5rem); } to { opacity: 1; transform: none; } }
