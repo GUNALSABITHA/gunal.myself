@@ -148,7 +148,7 @@ section[id] { scroll-margin-top: 4rem; }
 @media (min-width: 90rem) {
   .top nav a { display: none; }
   /* Reserve room on the left so the rail never crowds the content. */
-  .wrap, .top-in { margin-left: max(calc((100vw - var(--max)) / 2), 17rem); margin-right: auto; }
+  .wrap, .top-in { margin-left: max(calc((100vw - var(--max)) / 2), 18rem); margin-right: auto; }
   .rail {
     --row: 2.4rem;
     display: block; position: fixed; z-index: 4; top: 50%; transform: translateY(-50%);
@@ -157,9 +157,9 @@ section[id] { scroll-margin-top: 4rem; }
   }
   .rail ol { list-style: none; margin: 0; padding: 0; }
   .rail li { height: var(--row); }
-  .rail a { display: grid; grid-template-columns: 1.4rem 1fr; column-gap: 1rem; align-items: center; height: 100%; text-decoration: none; color: var(--muted); padding-right: .5rem; }
-  .rail .n { grid-area: 1 / 1; font-style: normal; font-variant-numeric: tabular-nums; text-align: right; color: color-mix(in srgb, var(--muted) 55%, transparent); }
-  .rail .plain, .rail .code { grid-column: 2; grid-row: 1; white-space: nowrap; }
+  .rail a { display: grid; grid-template-columns: .8rem 1.4rem 1fr; column-gap: .7rem; align-items: center; height: 100%; text-decoration: none; color: var(--muted); padding-right: .5rem; }
+  .rail .n { grid-area: 1 / 2; font-style: normal; font-variant-numeric: tabular-nums; text-align: right; color: color-mix(in srgb, var(--muted) 55%, transparent); }
+  .rail .plain, .rail .code { grid-column: 3; grid-row: 1; white-space: nowrap; }
   .rail .code { visibility: hidden; color: var(--muted); font-weight: 500; }
   .rail .code b { color: var(--signal); font-weight: 500; }
   .rail .code em { color: var(--ok); font-style: normal; }
@@ -168,9 +168,16 @@ section[id] { scroll-margin-top: 4rem; }
   .rail a[aria-current="true"] .code { visibility: visible; animation: type .5s steps(16, end) both; }
   .rail a[aria-current="true"] .n { color: var(--signal); }
   .rail a:hover .plain { color: var(--ink); }
+  /* Unopened sections are softly blurred; the open one is sharp and carries an arrow. */
+  .rail .n, .rail .plain { transition: filter .25s, color .25s; }
+  .rail a:not([aria-current="true"]) .n, .rail a:not([aria-current="true"]) .plain { filter: blur(.6px); }
+  .rail a:hover .n, .rail a:hover .plain, .rail a:focus-visible .n, .rail a:focus-visible .plain { filter: none; }
+  .rail a::before { content: ""; grid-area: 1 / 1; width: 0; height: 0; border-left: .5rem solid var(--signal); border-top: .3rem solid transparent; border-bottom: .3rem solid transparent; opacity: 0; }
+  .rail a[aria-current="true"]::before { opacity: 1; animation: arrow-in .35s ease-out both; }
+  @keyframes arrow-in { from { opacity: 0; transform: translateX(-.5rem); } to { opacity: 1; transform: none; } }
   @keyframes blink { 50% { opacity: 0; } }
   @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @media (prefers-reduced-motion: reduce) { .rail .code u, .rail a[aria-current="true"] .code { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .rail .code u, .rail a[aria-current="true"] .code, .rail a[aria-current="true"]::before { animation: none; } .rail .n, .rail .plain { transition: none; } }
 }
 
 /* Hero portrait */
