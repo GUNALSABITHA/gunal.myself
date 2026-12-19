@@ -124,43 +124,85 @@
     };
   }
 
-  /* Science concept visualizer: a question is typed, a diagram is drawn */
+  /* Science concept visualizer: a question, a written explanation, then a labelled diagram */
   function visual() {
-    const T = 10, q = 'How do atoms hold together?';
+    const T = 12;
+    const q = 'How do atoms hold together?';
+    const ex = 'Protons in the nucleus attract the electrons around them, and that pull holds the atom together.';
+    const wrap = (ctx, text, maxW) => {
+      const lines = []; let cur = '';
+      text.split(' ').forEach(wd => { const nx = cur ? cur + ' ' + wd : wd; if (ctx.measureText(nx).width > maxW && cur) { lines.push(cur); cur = wd; } else cur = nx; });
+      lines.push(cur); return lines;
+    };
+    // Draw `lines` revealing `count` characters in total; returns where the last visible character ended.
+    const reveal = (ctx, lines, count, x, y0, step) => {
+      let left = count, end = { x, y: y0 };
+      lines.forEach((l, i) => {
+        if (left < 0) return;
+        const part = l.slice(0, left); ctx.fillText(part, x, y0 + i * step);
+        end = { x: x + ctx.measureText(part).width, y: y0 + i * step };
+        left -= l.length + 1;
+      });
+      return end;
+    };
     return (ctx, w, h, t0) => {
       const t = t0 % T;
       ctx.globalAlpha = loopAlpha(t, T);
+      const qx = 16, maxW = Math.max(w * 0.44, 140);
+      // 1. the question
       font(ctx, 15, 500);
-      const typed = q.slice(0, Math.floor(prog(t, 0.3, 2.4) * q.length));
-      const qx = 16, maxW = w * 0.4;
-      // wrap the question into lines that fit the left column
-      const words = typed.split(' '), lines = []; let cur = '';
-      words.forEach(wd => { const next = cur ? cur + ' ' + wd : wd; if (ctx.measureText(next).width > maxW && cur) { lines.push(cur); cur = wd; } else cur = next; });
-      lines.push(cur);
+      const qLines = wrap(ctx, q, maxW);
       ctx.fillStyle = C.ink;
-      lines.forEach((l, i) => ctx.fillText(l, qx, 60 + i * 22));
-      if (t < 3.2 && Math.floor(t * 2) % 2 === 0) { const lw = ctx.measureText(lines[lines.length - 1]).width; ctx.fillRect(qx + lw + 3, 46 + (lines.length - 1) * 22, 2, 18); }
-      // arrow
-      const ap = ease(prog(t, 2.8, 0.5)), ax = w * 0.47;
+      const qp = prog(t, 0.3, 1.8);
+      const qEnd = reveal(ctx, qLines, Math.floor(qp * q.length), qx, 30, 21);
+      // 2. the written explanation
+      const labelY = 30 + (qLines.length - 1) * 21 + 28;
+      const ep = prog(t, 2.6, 4.4);
+      font(ctx, 12, 500);
+      ctx.globalAlpha = loopAlpha(t, T) * ease(prog(t, 2.3, 0.4));
+      ctx.fillStyle = C.signal; ctx.fillText('LLaMA 3.1 explains', qx, labelY);
+      ctx.globalAlpha = loopAlpha(t, T);
+      font(ctx, 13, 400);
+      const exLines = wrap(ctx, ex, maxW);
+      ctx.fillStyle = C.muted;
+      const exEnd = ep > 0 ? reveal(ctx, exLines, Math.floor(ep * ex.length), qx, labelY + 20, 18) : null;
+      // blinking caret at whichever text is currently being written
+      const typing = qp < 1 ? qEnd : (ep > 0 && ep < 1 ? exEnd : null);
+      if (typing && Math.floor(t * 2.5) % 2 === 0) { ctx.fillStyle = C.signal; ctx.fillRect(typing.x + 3, typing.y - 12, 2, 15); }
+      // 3. arrow and diagram
+      const ap = ease(prog(t, 2.8, 0.5)), ax = w * 0.5;
       ctx.strokeStyle = C.signal; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(ax, h / 2); ctx.lineTo(ax + 34 * ap, h / 2); ctx.stroke();
-      if (ap === 1) { ctx.beginPath(); ctx.moveTo(ax + 28, h / 2 - 5); ctx.lineTo(ax + 36, h / 2); ctx.lineTo(ax + 28, h / 2 + 5); ctx.stroke(); }
-      // atom diagram
-      const cx = Math.min(w * 0.76, w - h * 0.5), cy = h / 2, rx = h * 0.36, ry = h * 0.13;
+      ctx.beginPath(); ctx.moveTo(ax, h / 2); ctx.lineTo(ax + 30 * ap, h / 2); ctx.stroke();
+      if (ap === 1) { ctx.beginPath(); ctx.moveTo(ax + 24, h / 2 - 5); ctx.lineTo(ax + 32, h / 2); ctx.lineTo(ax + 24, h / 2 + 5); ctx.stroke(); }
+      const cx = Math.min(w * 0.76, w - h * 0.5), cy = h / 2 + 6, rx = h * 0.34, ry = h * 0.12;
       const dp = prog(t, 3.4, 2);
+      font(ctx, 12, 500); ctx.globalAlpha = loopAlpha(t, T) * ease(prog(t, 3.2, 0.5));
+      ctx.fillStyle = C.signal; ctx.fillText('Stable Diffusion draws', cx - rx, 18);
+      ctx.globalAlpha = loopAlpha(t, T);
       ctx.strokeStyle = C.ink; ctx.lineWidth = 1.5;
       for (let i = 0; i < 3; i++) {
-        const rot = i * Math.PI / 3;
-        ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2 * clamp(dp * 1.4 - i * 0.2)); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, i * Math.PI / 3, 0, Math.PI * 2 * clamp(dp * 1.4 - i * 0.2)); ctx.stroke();
       }
       if (dp > 0) { ctx.fillStyle = C.signal; ctx.beginPath(); ctx.arc(cx, cy, 8 * ease(clamp(dp * 3)), 0, Math.PI * 2); ctx.fill(); }
+      let e0 = null;
       if (dp >= 1) {
         for (let i = 0; i < 3; i++) {
           const rot = i * Math.PI / 3, a = t * (1.6 + i * 0.3) + i * 2;
-          const ex = rx * Math.cos(a), ey = ry * Math.sin(a);
-          ctx.fillStyle = C.ok;
-          ctx.beginPath(); ctx.arc(cx + ex * Math.cos(rot) - ey * Math.sin(rot), cy + ex * Math.sin(rot) + ey * Math.cos(rot), 5, 0, Math.PI * 2); ctx.fill();
+          const ex2 = rx * Math.cos(a), ey = ry * Math.sin(a);
+          const px = cx + ex2 * Math.cos(rot) - ey * Math.sin(rot), py = cy + ex2 * Math.sin(rot) + ey * Math.cos(rot);
+          if (i === 0) e0 = [px, py];
+          ctx.fillStyle = C.ok; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
         }
+      }
+      // 4. labels with leader lines (only when there is room beside the diagram)
+      const lx = cx + rx + 16;
+      if (e0 && lx + 64 < w) {
+        ctx.globalAlpha = loopAlpha(t, T) * ease(prog(t, 5.8, 0.7));
+        ctx.strokeStyle = C.muted; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx + 9, cy); ctx.lineTo(lx - 4, cy - 22); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(e0[0] + 6, e0[1]); ctx.lineTo(lx - 4, cy + 30); ctx.stroke();
+        font(ctx, 12, 500); ctx.fillStyle = C.ink;
+        ctx.fillText('Nucleus', lx, cy - 19); ctx.fillText('Electron', lx, cy + 34);
       }
       ctx.globalAlpha = 1;
     };
@@ -208,7 +250,7 @@
   }
 
   const FACTORIES = { thread, pipeline, playlist, visual, forest };
-  const STATIC_T = { thread: 7, pipeline: 0, playlist: 7, visual: 6.5, forest: 7.5 };
+  const STATIC_T = { thread: 7, pipeline: 0, playlist: 7, visual: 8, forest: 7.5 };
 
   document.querySelectorAll('canvas.viz').forEach(canvas => {
     const make = FACTORIES[canvas.dataset.anim];
