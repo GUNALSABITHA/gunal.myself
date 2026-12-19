@@ -249,3 +249,57 @@ section[id] { scroll-margin-top: 4rem; }
 .contact .qc-head .big { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); max-width: none; }
 .contact .qcard .card { background: color-mix(in srgb, var(--signal) 4%, var(--card)); border-radius: 10px; }
 .contact .qcard .card .v::after { border-radius: 10px; }
+
+/* Tech tags with logos */
+.tags li { display: inline-flex; align-items: center; gap: .45rem; }
+.tags .ti { width: 1.1rem; height: 1.1rem; padding: 2px; border-radius: 4px; background: #fff; box-sizing: content-box; flex: none; }
+
+/* Icon-only tags */
+.tags { gap: .6rem; }
+.tags li { gap: .4rem; padding: .55rem; border-radius: 12px; background: #fff; }
+.tags .ti { width: 1.75rem; height: 1.75rem; padding: 0; background: none; border-radius: 0; }
+
+/* Overlapping icon stack that spreads out on hover */
+.tags { gap: .5rem 0; padding-right: .8rem; }
+.tags li { position: relative; margin-right: -.8rem; padding: .5rem; border-radius: 999px; box-shadow: 0 0 0 2px var(--card); transition: margin-right .25s ease, transform .2s ease; }
+.tags:hover li, .tags:focus-within li { margin-right: .5rem; }
+.tags li:hover { z-index: 2; transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .tags li { transition: none; } .tags li:hover { transform: none; } }
+
+/* Smaller icons */
+.tags { padding-right: .6rem; }
+.tags li { margin-right: -.6rem; padding: .35rem; }
+.tags .ti { width: 1.25rem; height: 1.25rem; }
+.tags:hover li, .tags:focus-within li { margin-right: .4rem; }
+
+/* Instant name label on hover */
+.tags li::after { content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translate(-50%, 4px); padding: .3rem .55rem; border-radius: 6px; font: 500 .75rem/1 "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; color: var(--paper); background: var(--ink); opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease; }
+.tags li:hover::after { opacity: 1; transform: translate(-50%, 0); }
+
+/* Top bar: reading progress, active pill, scrolled state, scrollable nav on phones */
+.top { border-bottom: 1px solid transparent; transition: border-color .2s, background-color .25s; }
+.top, .top.scrolled { border-bottom-color: var(--line); }
+.top-name { display: inline-flex; align-items: center; gap: .6rem; }
+.top-role { display: none; padding-left: .6rem; border-left: 1px solid var(--line); font: 400 .8rem "IBM Plex Mono", ui-monospace, monospace; color: var(--muted); }
+@media (min-width: 52rem) { .top-role { display: inline; } }
+.top nav { gap: .25rem; }
+.top nav a { padding: .4rem .8rem; border: 0; border-radius: 999px; transition: color .2s, background-color .2s; }
+.top nav a:hover { background: color-mix(in srgb, var(--signal) 8%, transparent); }
+.top nav a[aria-current="true"] { color: var(--signal); background: color-mix(in srgb, var(--signal) 14%, transparent); border: 0; }
+.top nav .theme { margin-left: .5rem; }
+@media (max-width: 52rem) {
+  .top nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a { white-space: nowrap; }
+  .top-in { min-width: 0; }
+}
+@media (max-width: 36rem) { .top-name { display: none; } }
+@media (prefers-reduced-motion: reduce) { .top, .top nav a { transition: none; } }
+
+/* Study details inside the internship card */
+.qcard h4.qc-title { font-size: clamp(1.15rem, 2.2vw, 1.4rem); margin: .9rem 0 .5rem; }
+.facts { list-style: none; margin: 1.25rem 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); }
+.facts li { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: color-mix(in srgb, var(--signal) 5%, var(--card)); }
+.facts strong { display: block; font: 600 1.25rem/1.2 "Bricolage Grotesque", sans-serif; color: var(--signal); }
+.facts span { display: block; margin-top: .2rem; font-size: .85rem; color: var(--muted); }
+.findings { margin: 0; padding-left: 1.2rem; color: var(--muted); display: grid; gap: .5rem; max-width: 62ch; }

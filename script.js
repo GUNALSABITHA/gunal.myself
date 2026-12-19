@@ -315,6 +315,7 @@
   const ids = railLinks.map(a => a.hash.slice(1));
   const secs = ids.map(id => document.getElementById(id));
   const topLinks = [...document.querySelectorAll('.top nav a')];
+  const topBar = document.querySelector('.top'), topNav = document.querySelector('.top nav');
   const update = () => {
     const doc = document.documentElement, y = scrollY, probe = y + innerHeight * 0.35;
     const atEnd = y + innerHeight >= doc.scrollHeight - 4;
@@ -327,6 +328,11 @@
       if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
     topLinks.forEach(a => { if (a.hash === '#' + ids[i]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    // "Scrolled" state of the top bar
+    topBar.classList.toggle('scrolled', y > 8);
+    // Keep the active link in view when the nav scrolls sideways on small screens
+    const cur = topNav && topNav.querySelector('a[aria-current="true"]');
+    if (cur && topNav.scrollWidth > topNav.clientWidth) topNav.scrollTo({ left: cur.offsetLeft - (topNav.clientWidth - cur.offsetWidth) / 2, behavior: 'smooth' });
   };
   let ticking = false;
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
