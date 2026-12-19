@@ -251,15 +251,13 @@
     label(); dispatchEvent(new Event('themechange'));
   });
 
-  // Section tracking drives both the top nav and the pipeline rail.
+  // Section tracking drives the top nav and the console rail.
   const railEl = document.getElementById('rail');
+  const railList = railEl.querySelector('ol');
   const railLinks = [...railEl.querySelectorAll('a')];
   const ids = railLinks.map(a => a.hash.slice(1));
   const secs = ids.map(id => document.getElementById(id));
   const topLinks = [...document.querySelectorAll('.top nav a')];
-  let nodeY = [];
-  const measure = () => { const base = railEl.querySelector('ol').getBoundingClientRect().top;
-    nodeY = railLinks.map(a => { const r = a.getBoundingClientRect(); return r.top - base + r.height / 2; }); };
   const update = () => {
     const doc = document.documentElement, y = scrollY, probe = y + innerHeight * 0.35;
     const atEnd = y + innerHeight >= doc.scrollHeight - 4;
@@ -267,22 +265,21 @@
     let i = 0; tops.forEach((t, k) => { if (probe >= t) i = k; });
     if (atEnd) i = secs.length - 1;
     const next = i < secs.length - 1 ? tops[i + 1] : doc.scrollHeight;
-    const frac = atEnd ? 0 : Math.min(1, Math.max(0, (probe - tops[i]) / Math.max(1, next - tops[i])));
-    const ry = nodeY.length ? nodeY[i] + (i < nodeY.length - 1 ? frac * (nodeY[i + 1] - nodeY[i]) : 0) : 0;
-    railEl.style.setProperty('--y', ry + 'px');
+    const frac = atEnd || i === secs.length - 1 ? 0 : Math.min(1, Math.max(0, (probe - tops[i]) / Math.max(1, next - tops[i])));
+    // Continuous position: the list glides so the current line stays in the middle slot.
+    railEl.style.setProperty('--p', (i + frac).toFixed(3));
     railLinks.forEach((a, k) => {
+      const near = Math.abs(k - (i + frac));
+      a.parentElement.style.opacity = Math.max(0.25, 1 - near * 0.35).toFixed(2);
       if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-      if (k < i) a.setAttribute('data-passed', ''); else a.removeAttribute('data-passed');
     });
     topLinks.forEach(a => { if (a.hash === '#' + ids[i]) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   };
   let ticking = false;
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
-  const remeasure = () => { measure(); update(); };
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', remeasure);
-  addEventListener('load', remeasure);
-  remeasure();
+  addEventListener('resize', update);
+  update();
 
   const copy = document.getElementById('copy'), note = document.getElementById('copied');
   copy.addEventListener('click', async () => {
