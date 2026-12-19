@@ -172,3 +172,12 @@ section[id] { scroll-margin-top: 4rem; }
     transform: translateY(var(--y, 0px)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 22%, transparent);
   }
 }
+
+/* Hero portrait */
+.hero-photo { margin: 2.5rem 0 0; max-width: 18rem; }
+.hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; border-radius: 4px; border: 1px solid var(--line); }
+@media (min-width: 56rem) {
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; align-items: end; }
+  .hero-photo { margin: 0; }
+  .hero h1 { font-size: clamp(3rem, 8.5vw, 6.75rem); }
+}
