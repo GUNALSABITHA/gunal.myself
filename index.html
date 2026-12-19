@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gunal Prasad D S – Software developer, Chennai</title>
+  <meta name="description" content="Gunal Prasad D S is a junior software developer at Qik Company in Chennai. He builds full-stack products and data pipelines with Python, JavaScript and SQL.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+
+  <header class="top">
+    <a class="top-name" href="#">Gunal Prasad</a>
+    <nav aria-label="Primary">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Gunal<br>Prasad D S</h1>
+        <p class="lede">I'm a software developer in Chennai. At Qik Company I built the Business Intelligence module, a core part of the product. I'm happiest when data moves cleanly from an API to a screen someone can use.</p>
+        <p class="cta">
+          <a class="btn" href="#work">See my projects</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="work" class="wrap block">
+      <h2>Projects</h2>
+
+      <article class="project">
+        <div class="p-head">
+          <h3>Innisai</h3>
+          <span class="tag live">In development</span>
+        </div>
+        <p>A music discussion platform. Users add a song and start a threaded conversation around it, with replies, upvotes and sign-in through Clerk.</p>
+        <p class="stack">Python, FastAPI, Next.js, Clerk</p>
+        <canvas class="viz" data-anim="thread" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="project">
+        <div class="p-head">
+          <h3>Data ingestion pipeline</h3>
+          <a class="ext" href="https://github.com/GUNALSABITHA/DataIngestion" rel="noopener">View on GitHub</a>
+        </div>
+        <p>Collects real-time API data, validates it and stores it in a database. Kafka streams the records, Redis caches them for speed, and separate layers handle validation, transformation and monitoring.</p>
+        <p class="stack">Python, Apache Kafka, Redis, PostgreSQL / MySQL, Docker, Pandas</p>
+        <canvas class="viz" data-anim="pipeline" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="project">
+        <div class="p-head">
+          <h3>Spotify playlist downloader</h3>
+        </div>
+        <p>Turns a Spotify playlist into downloadable YouTube videos. It signs users in with Spotify OAuth 2.0, keeps their session, then matches each track through the YouTube Data API.</p>
+        <p class="stack">Node.js, Express, EJS, Spotify Web API, YouTube Data API</p>
+        <canvas class="viz" data-anim="playlist" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="project">
+        <div class="p-head">
+          <h3>Science concept visualizer</h3>
+        </div>
+        <p>A Streamlit app for school students. Ask a science question and get a written explanation from LLaMA 3.1 plus a diagram generated with Stable Diffusion.</p>
+        <p class="stack">Python, Streamlit, Transformers, Diffusers, Torch</p>
+        <canvas class="viz" data-anim="visual" aria-hidden="true"></canvas>
+      </article>
+
+      <article class="project">
+        <div class="p-head">
+          <h3>Stroke risk forecasting</h3>
+        </div>
+        <p>A Random Forest classifier that predicts stroke risk from clinical data. Covers preprocessing, feature engineering, and evaluation with precision, recall, F1 and ROC AUC.</p>
+        <p class="stack">Python, Scikit-learn, Pandas, Matplotlib</p>
+        <canvas class="viz" data-anim="forest" aria-hidden="true"></canvas>
+      </article>
+    </section>
+
+    <section id="experience" class="wrap block">
+      <h2>Experience</h2>
+
+      <ol class="timeline">
+        <li>
+          <p class="when">Nov 2025 – now</p>
+          <div>
+            <h3>Junior software developer, Qik Company</h3>
+            <p>Built and shipped the Business Intelligence module, a core pillar of the product that gives customers data-driven insight into their operations. Also delivered other product features across the stack.</p>
+            <p class="stack">JavaScript, HTML, CSS, Python, PHP, SQL</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jun – Jul 2024</p>
+          <div>
+            <h3>Machine learning and data science intern, Anna University</h3>
+            <p>Research on agricultural drought in Tamil Nadu. Analysed climate patterns across the southern agro-climatic districts with multivariate techniques to understand how drought affects farming.</p>
+            <p class="stack">Python, Pandas, NumPy, Scikit-learn, Matplotlib</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2022 – 2026</p>
+          <div>
+            <h3>B.Tech, Artificial Intelligence and Machine Learning</h3>
+            <p>St. Joseph's College of Engineering. GPA 8.3.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="skills" class="wrap block">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, Java, JavaScript, SQL, C, HTML, CSS</dd></div>
+        <div><dt>Web</dt><dd>Next.js, React, Node.js, Express, FastAPI, Flask, Spring Boot</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, MySQL, Kafka, Redis, Pandas, NumPy, Scikit-learn</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, Docker, Render, Netlify, Clerk, AWS and GCP basics</dd></div>
+      </dl>
+
+      <div class="two">
+        <div>
+          <h3>Wins</h3>
+          <ul class="plain">
+            <li>Second runner-up, CodefreiAI hackathon</li>
+            <li>Finalist, TECHCHALLENGETHON'24 hackathon</li>
+            <li>500+ programming problems solved on Skillrack</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul class="plain">
+            <li>Mathematics for ML and Data Science, Coursera, 2024</li>
+            <li>Python 3.4.3 training, IIT Bombay, 2024</li>
+            <li>Basics of Linear Algebra, Infosys, 2024</li>
+            <li>DBMS, NPTEL, 2024</li>
+            <li>Python for Data Science, Infosys, 2023</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap block contact">
+      <h2>Contact</h2>
+      <p class="big">I'm open to software roles and interesting projects. Email is the fastest way to reach me.</p>
+      <p><a class="mail" href="mailto:dsgunal007@gmail.com">dsgunal007@gmail.com</a></p>
+      <ul class="links">
+        <li><a href="https://github.com/GUNALSABITHA" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/gunalds" rel="noopener">LinkedIn</a></li>
+        <li><a href="tel:+917200241316">+91 72002 41316</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Gunal Prasad D S, Chennai</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
