@@ -303,3 +303,8 @@ section[id] { scroll-margin-top: 4rem; }
 .facts strong { display: block; font: 600 1.25rem/1.2 "Bricolage Grotesque", sans-serif; color: var(--signal); }
 .facts span { display: block; margin-top: .2rem; font-size: .85rem; color: var(--muted); }
 .findings { margin: 0; padding-left: 1.2rem; color: var(--muted); display: grid; gap: .5rem; max-width: 62ch; }
+
+/* Intro fills the first screen; Experience starts below the fold */
+.hero { min-height: calc(100vh - 4.2rem); min-height: calc(100svh - 4.2rem); display: flex; align-items: center; padding-block: 2rem; }
+.hero > .hero-grid { width: 100%; }
+@media (min-width: 56rem) { .hero-grid { align-items: center; } }
